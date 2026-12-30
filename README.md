@@ -14,9 +14,9 @@ This repository is my **independent, production-oriented rebuild (v2)** designed
 
 All "Before" vs. "After" numbers below are verified on the **exact same untouched Out-of-Time future test window (Months 6–7: 92,427 transactions, US\$487,462 fraud exposure)**:
 
-| Dimension | Classroom v1 Playbook *(Before)* | Production-Oriented v2 Engine *(After)* | Verified Impact |
+| Dimension | Classroom v1 Playbook *(Reproduced on IEEE-CIS OOT)* | Production-Oriented v2 Engine *(After)* | Verified Impact |
 | :--- | :--- | :--- | :--- |
-| **Data Provenance** | 20k synthetic CSV, no calendar dates | **590,540 real Vesta payment rows** across 2 relational tables (182 days) | Real temporal drift (`2.53% → 4.39%`) & real dollar amounts |
+| **Data Provenance** | Original class used 20k synthetic CSV (no dates); v1 recipe (1:1 oversampled LogReg @ 0.50) reproduced on IEEE-CIS OOT below for apples-to-apples test | **590,540 real Vesta payment rows** across 2 relational tables (182 days) | Real temporal drift (`2.53% → 4.39%`) & real dollar amounts |
 | **Validation Split** | Random 80/20 split *(leaks same-day/same-card bursts)* | **Strict Chronological OOT Split** (`M1–M4 Train → M5 Val → M6–M7 Test`) | Exposed **+0.2237 PR-AUC optimism bias** from random splitting |
 | **Feature Pipeline** | Flat CSV in pandas | **SQLite `LEFT JOIN` + causal past-only SQL window functions** (`1 PRECEDING`) | Zero-leakage audit passed (`0` violations) + auditable risk flags |
 | **Imbalance Handling** | 1:1 Random Oversampling *(distorts probabilities)* | **Natural log-loss LightGBM** *(honest probabilities)* + threshold calibration | **7.4× better probability calibration** (`Brier 0.0224 vs. 0.1663`) |
