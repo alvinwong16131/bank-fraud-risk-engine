@@ -31,20 +31,17 @@ All "Before" vs. "After" numbers below are verified on the **exact same untouche
 
 ```mermaid
 flowchart TD
-    subgraph S1["Data & Feature Engineering (Zero Leakage)"]
+    subgraph S1["Phase 1 — Data & Feature Engineering (Zero Leakage)"]
         direction LR
-        A["1. Raw Relational CSVs<br/>train_transaction (590k)<br/>train_identity (144k)"] --> B["2. Data & Drift Audit<br/>Schema, $ Exposure<br/>(Drop 339 V-cols)"]
-        B --> C["3. SQLite Feature Store<br/>LEFT JOIN + Past-Only SQL<br/>(1h / 24h / 7d Windows)"]
+        A["1. Raw Relational CSVs<br/>590k txns + 144k identity"] --> B["2. Data & Drift Audit<br/>Drop 339 opaque V-cols"] --> C["3. SQLite Feature Store<br/>LEFT JOIN + 1h/24h/7d SQL"]
     end
 
-    subgraph S2["Modeling, Decisioning & Governance"]
+    subgraph S2["Phase 2 — Modeling, Decisioning & Governance"]
         direction LR
-        D["4. Chronological OOT Split<br/>M1–M4 Train (70.2%)<br/>M5 Val | M6–M7 OOT Test"] --> E["5. Model Benchmark<br/>LogReg vs. XGBoost vs. LightGBM<br/>(Calibrated Log-Loss)"]
-        E --> F["6. Bank Decision Engine<br/>1%/2% FPR Caps<br/>Expected-Loss & 3-Tier Policy"]
-        F --> G["7. MRM & Audit<br/>Global/Local TreeSHAP<br/>Score & Feature PSI Drift"]
+        D["4. Chronological OOT Split<br/>M1–M4 | M5 Val | M6–M7 Test"] --> E["5. Model Benchmark<br/>LogReg vs. XGB vs. LightGBM"] --> F["6. Bank Decision Engine<br/>FPR Caps + Expected-Loss"] --> G["7. MRM & Audit<br/>TreeSHAP + PSI Drift"]
     end
 
-    C --> D
+    S1 --> S2
 ```
 
 ---

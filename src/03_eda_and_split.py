@@ -247,9 +247,9 @@ def main() -> None:
     ax2.bar(xb, amt_grp["fraud_usd"] / total_tr_fraud_usd * 100, width=0.58, color=TEAL, alpha=0.82)
     for i, (_, r) in enumerate(amt_grp.iterrows()):
         pct_usd = r["fraud_usd"] / total_tr_fraud_usd * 100
-        # Place tall bar labels cleanly inside the top of the bar to avoid overlapping the line
+        # Place tall bar labels cleanly inside the lower-middle of the bar, well clear of the orange line
         if pct_usd >= 20:
-            ax2.text(i, pct_usd - 2.6, f"{pct_usd:.1f}%", ha="center", va="top", fontsize=8.8, fontweight="bold", color="white")
+            ax2.text(i, pct_usd * 0.45, f"{pct_usd:.1f}%", ha="center", va="center", fontsize=9.0, fontweight="bold", color="white")
         else:
             ax2.text(i, pct_usd + 0.9, f"{pct_usd:.1f}%", ha="center", va="bottom", fontsize=8.6, fontweight="bold", color=TEAL)
     ax2.set_xticks(xb)
