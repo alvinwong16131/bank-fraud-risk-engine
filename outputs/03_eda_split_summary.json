@@ -1,0 +1,104 @@
+{
+  "split_rule": "Chronological Out-of-Time: Train (M1-M4), Validation (M5), OOT Test (M6-M7)",
+  "zero_time_overlap_verified": true,
+  "splits": {
+    "train_m1_m4": {
+      "rows": 414542,
+      "row_share": 0.702,
+      "frauds": 14600,
+      "fraud_rate": 0.03522,
+      "total_usd": 55839002.5,
+      "fraud_usd": 2133835.07,
+      "min_dt": 86400,
+      "max_dt": 10454392
+    },
+    "val_m5": {
+      "rows": 83571,
+      "row_share": 0.1415,
+      "frauds": 2850,
+      "fraud_rate": 0.0341,
+      "total_usd": 11173351.64,
+      "fraud_usd": 462547.6,
+      "min_dt": 10454414,
+      "max_dt": 13046391
+    },
+    "oot_test_m6_m7": {
+      "rows": 92427,
+      "row_share": 0.1565,
+      "frauds": 3213,
+      "fraud_rate": 0.03476,
+      "total_usd": 12726594.59,
+      "fraud_usd": 487462.18,
+      "min_dt": 13046456,
+      "max_dt": 15811131
+    }
+  },
+  "train_product_breakdown": {
+    "W": {
+      "txns": 298873,
+      "frauds": 6213,
+      "fraud_rate": 0.0208,
+      "fraud_usd": 1372581.81
+    },
+    "C": {
+      "txns": 50136,
+      "frauds": 5617,
+      "fraud_rate": 0.112,
+      "fraud_usd": 267495.26
+    },
+    "R": {
+      "txns": 30185,
+      "frauds": 1063,
+      "fraud_rate": 0.0352,
+      "fraud_usd": 255500.0
+    },
+    "H": {
+      "txns": 28134,
+      "frauds": 1271,
+      "fraud_rate": 0.0452,
+      "fraud_usd": 205611.0
+    },
+    "S": {
+      "txns": 7214,
+      "frauds": 436,
+      "fraud_rate": 0.0604,
+      "fraud_usd": 32647.0
+    }
+  },
+  "train_amount_band_breakdown": {
+    "<$25": {
+      "txns": 30417,
+      "fraud_rate": 0.0696,
+      "fraud_usd_share": 0.0156
+    },
+    "$25\u201350": {
+      "txns": 100453,
+      "fraud_rate": 0.0315,
+      "fraud_usd_share": 0.0544
+    },
+    "$50\u2013100": {
+      "txns": 112827,
+      "fraud_rate": 0.0283,
+      "fraud_usd_share": 0.1039
+    },
+    "$100\u2013250": {
+      "txns": 123465,
+      "fraud_rate": 0.0301,
+      "fraud_usd_share": 0.2644
+    },
+    "$250\u2013500": {
+      "txns": 30344,
+      "fraud_rate": 0.0559,
+      "fraud_usd_share": 0.272
+    },
+    "$500+": {
+      "txns": 17036,
+      "fraud_rate": 0.0421,
+      "fraud_usd_share": 0.2897
+    }
+  },
+  "charts": [
+    "01_eda_temporal_drift_and_split.png",
+    "02_eda_product_and_amount_risk.png"
+  ]
+}

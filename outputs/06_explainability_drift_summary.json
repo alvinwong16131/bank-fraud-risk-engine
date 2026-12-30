@@ -1,0 +1,301 @@
+{
+  "shap_sample_size_oot": 5000,
+  "global_top15_shap": [
+    {
+      "feature": "P_emaildomain",
+      "mean_abs_shap": 0.46032,
+      "is_sql": false
+    },
+    {
+      "feature": "R_emaildomain",
+      "mean_abs_shap": 0.40261,
+      "is_sql": false
+    },
+    {
+      "feature": "C13",
+      "mean_abs_shap": 0.27075,
+      "is_sql": false
+    },
+    {
+      "feature": "C5",
+      "mean_abs_shap": 0.20623,
+      "is_sql": false
+    },
+    {
+      "feature": "C1",
+      "mean_abs_shap": 0.18254,
+      "is_sql": false
+    },
+    {
+      "feature": "C14",
+      "mean_abs_shap": 0.17409,
+      "is_sql": false
+    },
+    {
+      "feature": "TransactionAmt",
+      "mean_abs_shap": 0.17186,
+      "is_sql": false
+    },
+    {
+      "feature": "card6",
+      "mean_abs_shap": 0.14798,
+      "is_sql": false
+    },
+    {
+      "feature": "card1_prior_amt_avg",
+      "mean_abs_shap": 0.1316,
+      "is_sql": true
+    },
+    {
+      "feature": "card1",
+      "mean_abs_shap": 0.13053,
+      "is_sql": false
+    },
+    {
+      "feature": "D2",
+      "mean_abs_shap": 0.11918,
+      "is_sql": false
+    },
+    {
+      "feature": "ent_prior_txn_cnt",
+      "mean_abs_shap": 0.11828,
+      "is_sql": true
+    },
+    {
+      "feature": "D1",
+      "mean_abs_shap": 0.11509,
+      "is_sql": false
+    },
+    {
+      "feature": "card2",
+      "mean_abs_shap": 0.10944,
+      "is_sql": false
+    },
+    {
+      "feature": "D3",
+      "mean_abs_shap": 0.10595,
+      "is_sql": false
+    }
+  ],
+  "local_case_studies": {
+    "caught_fraud_tp": {
+      "label": "Caught High-Value Fraud (True Positive)",
+      "transaction_id": 3487545,
+      "actual_fraud": 1,
+      "amount_usd": 350.81,
+      "product_cd": "C",
+      "predicted_prob": 0.8151,
+      "expected_loss_usd": 285.95,
+      "top_drivers": [
+        {
+          "feature": "C13",
+          "value": "1.00",
+          "shap": 0.6712,
+          "is_sql": false
+        },
+        {
+          "feature": "R_emaildomain",
+          "value": "gmail.com",
+          "shap": 0.5786,
+          "is_sql": false
+        },
+        {
+          "feature": "C1",
+          "value": "4.00",
+          "shap": 0.5523,
+          "is_sql": false
+        },
+        {
+          "feature": "C4",
+          "value": "2.00",
+          "shap": 0.5457,
+          "is_sql": false
+        },
+        {
+          "feature": "D8",
+          "value": "4.83",
+          "shap": 0.4347,
+          "is_sql": false
+        },
+        {
+          "feature": "C11",
+          "value": "3.00",
+          "shap": 0.3615,
+          "is_sql": false
+        },
+        {
+          "feature": "card6",
+          "value": "credit",
+          "shap": 0.3437,
+          "is_sql": false
+        },
+        {
+          "feature": "P_emaildomain",
+          "value": "gmail.com",
+          "shap": 0.2898,
+          "is_sql": false
+        }
+      ],
+      "top_positive_features": {
+        "C13": 0.6712,
+        "R_emaildomain": 0.5786,
+        "C1": 0.5523,
+        "C4": 0.5457,
+        "D8": 0.4347
+      },
+      "top_negative_features": {
+        "D13": -0.2266,
+        "card1_prior_amt_avg": -0.1488,
+        "device_os_family": -0.125
+      }
+    },
+    "false_alarm_fp": {
+      "label": "False Alarm Edge Case (False Positive)",
+      "transaction_id": 3488589,
+      "actual_fraud": 0,
+      "amount_usd": 280.0,
+      "product_cd": "W",
+      "predicted_prob": 0.5014,
+      "expected_loss_usd": 140.39,
+      "top_drivers": [
+        {
+          "feature": "P_emaildomain",
+          "value": "NULL",
+          "shap": -2.4189,
+          "is_sql": false
+        },
+        {
+          "feature": "D2",
+          "value": "2.00",
+          "shap": 0.586,
+          "is_sql": false
+        },
+        {
+          "feature": "D3",
+          "value": "1.00",
+          "shap": 0.4255,
+          "is_sql": false
+        },
+        {
+          "feature": "TransactionAmt",
+          "value": "280.00",
+          "shap": 0.3498,
+          "is_sql": false
+        },
+        {
+          "feature": "R_emaildomain",
+          "value": "NULL",
+          "shap": 0.319,
+          "is_sql": false
+        },
+        {
+          "feature": "C13",
+          "value": "1.00",
+          "shap": 0.3026,
+          "is_sql": false
+        },
+        {
+          "feature": "card6",
+          "value": "credit",
+          "shap": 0.2977,
+          "is_sql": false
+        },
+        {
+          "feature": "card1_prior_amt_avg",
+          "value": "197.46",
+          "shap": 0.2471,
+          "is_sql": true
+        }
+      ],
+      "top_positive_features": {
+        "D2": 0.586,
+        "D3": 0.4255,
+        "TransactionAmt": 0.3498,
+        "R_emaildomain": 0.319,
+        "C13": 0.3026
+      },
+      "top_negative_features": {
+        "P_emaildomain": -2.4189,
+        "C6": -0.1216,
+        "C1": -0.1165
+      }
+    }
+  },
+  "psi_drift_audit": {
+    "score_psi_train_vs_val": 0.02552,
+    "score_psi_train_vs_oot": 0.01731,
+    "score_psi_status": "Stable (<0.10)",
+    "feature_psi_train_vs_oot": [
+      {
+        "feature": "Model Risk Score (p_lgb)",
+        "group": "Model Output",
+        "psi": 0.0173,
+        "status": "Stable (<0.10)"
+      },
+      {
+        "feature": "TransactionAmt",
+        "group": "Raw Payment",
+        "psi": 0.005,
+        "status": "Stable (<0.10)"
+      },
+      {
+        "feature": "card1",
+        "group": "Raw Payment",
+        "psi": 0.0037,
+        "status": "Stable (<0.10)"
+      },
+      {
+        "feature": "C13 (Vesta Counter)",
+        "group": "Raw Vesta",
+        "psi": 0.0257,
+        "status": "Stable (<0.10)"
+      },
+      {
+        "feature": "D1 (Card Age Delta)",
+        "group": "Raw Vesta",
+        "psi": 0.0234,
+        "status": "Stable (<0.10)"
+      },
+      {
+        "feature": "D15 (Time Delta)",
+        "group": "Raw Vesta",
+        "psi": 0.0573,
+        "status": "Stable (<0.10)"
+      },
+      {
+        "feature": "ent_txn_cnt_1h (Bounded 1h)",
+        "group": "Bounded SQL",
+        "psi": 0.0002,
+        "status": "Stable (<0.10)"
+      },
+      {
+        "feature": "ent_txn_cnt_24h (Bounded 24h)",
+        "group": "Bounded SQL",
+        "psi": 0.0004,
+        "status": "Stable (<0.10)"
+      },
+      {
+        "feature": "ent_txn_cnt_7d (Bounded 7d)",
+        "group": "Bounded SQL",
+        "psi": 0.0022,
+        "status": "Stable (<0.10)"
+      },
+      {
+        "feature": "ent_amt_to_hist_ratio",
+        "group": "SQL Ratio",
+        "psi": 0.0079,
+        "status": "Stable (<0.10)"
+      },
+      {
+        "feature": "ent_prior_txn_cnt (Unbounded!)",
+        "group": "Unbounded SQL",
+        "psi": 0.2941,
+        "status": "Severe Drift (>0.25)"
+      }
+    ]
+  },
+  "charts": [
+    "06_shap_explainability.png",
+    "07_psi_drift_governance.png"
+  ]
+}

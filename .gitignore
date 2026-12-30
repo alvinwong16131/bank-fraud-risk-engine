@@ -1,0 +1,25 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw data, local SQLite DB & binary model artifacts (download/reproduce instructions in README)
+data/raw/
+*.csv
+*.zip
+*.db
+*.sqlite
+*.parquet
+*.joblib
+
+# Local course reference materials & internal handover/interview notes (keep private, do not push to public portfolio)
+reference_group_work/
+SCOPE_UPDATE_HANDOFF.md
+PROJECT_BRIEF_AND_HANDOVER.md
+CV_METRICS_SUMMARY.md
+INTERVIEW_DEFENSE_QA.md
+*.pptx
+
+# OS files
+.DS_Store

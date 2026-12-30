@@ -1,0 +1,65 @@
+{
+  "sqlite_db": "data/fraud_risk.db",
+  "table_name": "model_features",
+  "row_count": 590540,
+  "fraud_count": 20663,
+  "column_count": 96,
+  "leakage_checks_passed": true,
+  "sql_signal_verification": {
+    "has_identity_record = 1": {
+      "txns": 144233,
+      "frauds": 11318,
+      "fraud_rate": 0.0785,
+      "lift_vs_baseline": 2.24
+    },
+    "email_domain_mismatch = 1": {
+      "txns": 23723,
+      "frauds": 682,
+      "fraud_rate": 0.0287,
+      "lift_vs_baseline": 0.82
+    },
+    "is_addr_missing = 1": {
+      "txns": 65706,
+      "frauds": 7741,
+      "fraud_rate": 0.1178,
+      "lift_vs_baseline": 3.37
+    },
+    "ent_txn_cnt_1h >= 2 (burst velocity)": {
+      "txns": 60329,
+      "frauds": 3682,
+      "fraud_rate": 0.061,
+      "lift_vs_baseline": 1.74
+    },
+    "ent_txn_cnt_24h >= 5 (high 24h velocity)": {
+      "txns": 147003,
+      "frauds": 7126,
+      "fraud_rate": 0.0485,
+      "lift_vs_baseline": 1.39
+    },
+    "ent_amt_to_hist_ratio >= 3.0 (3x+ spend spike)": {
+      "txns": 32174,
+      "frauds": 1410,
+      "fraud_rate": 0.0438,
+      "lift_vs_baseline": 1.25
+    },
+    "is_night_hour = 1": {
+      "txns": 223754,
+      "frauds": 8287,
+      "fraud_rate": 0.037,
+      "lift_vs_baseline": 1.06
+    },
+    "is_round_dollar = 0 (odd cents / FX)": {
+      "txns": 285504,
+      "frauds": 9780,
+      "fraud_rate": 0.0343,
+      "lift_vs_baseline": 0.98
+    },
+    "card1_addr_changed = 1 (billing region shift)": {
+      "txns": 270678,
+      "frauds": 6263,
+      "fraud_rate": 0.0231,
+      "lift_vs_baseline": 0.66
+    }
+  },
+  "elapsed_seconds": 28.3
+}

@@ -1,0 +1,85 @@
+{
+  "dataset": "IEEE-CIS Fraud Detection (Vesta Corporation)",
+  "n_transactions": 590540,
+  "n_identity_rows": 144233,
+  "identity_match_rate": 0.2442,
+  "n_raw_transaction_cols": 394,
+  "n_raw_identity_cols": 41,
+  "n_vesta_v_cols": 339,
+  "n_fraud": 20663,
+  "n_legit": 569877,
+  "fraud_rate": 0.03499,
+  "total_volume_usd": 79738948.73,
+  "fraud_volume_usd": 3083844.86,
+  "fraud_volume_share": 0.0387,
+  "time_span_days": 182.0,
+  "unique_card_addr_entities": 39974,
+  "repeat_entity_txn_share": 0.9733,
+  "monthly_breakdown": {
+    "month_1": {
+      "txns": 134339,
+      "frauds": 3401,
+      "fraud_rate": 0.02532,
+      "fraud_usd": 461697.81
+    },
+    "month_2": {
+      "txns": 89399,
+      "frauds": 3577,
+      "fraud_rate": 0.04001,
+      "fraud_usd": 489558.66
+    },
+    "month_3": {
+      "txns": 92189,
+      "frauds": 3724,
+      "fraud_rate": 0.0404,
+      "fraud_usd": 523638.73
+    },
+    "month_4": {
+      "txns": 98615,
+      "frauds": 3898,
+      "fraud_rate": 0.03953,
+      "fraud_usd": 658939.88
+    },
+    "month_5": {
+      "txns": 83571,
+      "frauds": 2850,
+      "fraud_rate": 0.0341,
+      "fraud_usd": 462547.6
+    },
+    "month_6": {
+      "txns": 86934,
+      "frauds": 2972,
+      "fraud_rate": 0.03419,
+      "fraud_usd": 443214.44
+    },
+    "month_7": {
+      "txns": 5493,
+      "frauds": 241,
+      "fraud_rate": 0.04387,
+      "fraud_usd": 44247.74
+    }
+  },
+  "missing_rates_core": {
+    "TransactionAmt": 0.0,
+    "ProductCD": 0.0,
+    "card1": 0.0,
+    "card2": 0.0151,
+    "card3": 0.0027,
+    "card4": 0.0027,
+    "card5": 0.0072,
+    "card6": 0.0027,
+    "addr1": 0.1113,
+    "addr2": 0.1113,
+    "dist1": 0.5965,
+    "P_emaildomain": 0.1599,
+    "R_emaildomain": 0.7675,
+    "D1": 0.0021,
+    "D10": 0.1287,
+    "D15": 0.1509,
+    "M1": 0.4591,
+    "M4": 0.4766,
+    "M6": 0.2868,
+    "C1": 0.0,
+    "C13": 0.0
+  }
+}
